@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "opci"
+version = "0.1.0"
+description = "On-policy counterfactual influence for RL finetuning of language models (verl GRPO runs)"
+requires-python = ">=3.10"
+dependencies = ["torch>=2.4", "transformers>=4.51", "peft>=0.13", "safetensors", "numpy", "pyyaml", "pandas", "pyarrow"]
+
+[project.optional-dependencies]
+sampling = ["vllm>=0.8"]     # augOnPol fresh rollouts and the metric gradient
+plots = ["matplotlib", "scipy"]   # mdp/ figures
+test = ["pytest", "scipy"]
+
+[project.scripts]
+opci = "opci.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["opci*", "mdp*"]
